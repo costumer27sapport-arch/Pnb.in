@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Application Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 72px;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .progress-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .dot.active {
+      background: #ea580c;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ea580c;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #c2410c;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .next-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+      font-size: 13px;
+      color: #334155;
+      margin: 14px 0 18px;
+    }
+
+    .info-box p {
+      margin: 6px 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .bottom-nav span.active {
+      color: #ea580c;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">Business Portal</header>
+
+  <main class="container">
+    <div class="progress-card">
+      <span id="stepLabel">Step 1 of 2: Applicant Details</span>
+      <div class="dots">
+        <span class="dot active" id="dot1"></span>
+        <span class="dot" id="dot2"></span>
+      </div>
+    </div>
+
+    <section class="card">
+      <!-- Screen 1 -->
+      <form id="detailsForm">
+        <h2>Applicant Details</h2>
+        <p class="subtitle">Please enter your details below to continue to the next step.</p>
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" required placeholder="Enter full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" pattern="[0-9]{10}" required placeholder="Enter 10 digit number" />
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" rows="3" required placeholder="Enter your full address"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">CONTINUE</button>
+      </form>
+
+      <!-- Screen 2 -->
+      <div id="nextScreen" class="next-screen">
+        <div class="status-pill">Details Saved</div>
+        <h2>Next Step Ready</h2>
+        <p class="subtitle">Your submission has been recorded. Use the button below to proceed.</p>
+
+        <div class="info-box" id="summaryBox"></div>
+
+        <!-- Yahan apni generic business resource/file ka link daalein -->
+        <a href="#download-resource" id="resourceLink" style="text-decoration: none; display: block;">
+          <button type="button" class="btn-primary">Continue to Resource</button>
+        </a>
+
+        <button type="button" class="btn-secondary" id="backBtn">Back to Form</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <span class="active">Home</span>
+    <span>Services</span>
+    <span>Updates</span>
+    <span>Support</span>
+  </nav>
+
+  <script>
+    const detailsForm = document.getElementById("detailsForm");
+    const nextScreen = document.getElementById("nextScreen");
+    const summaryBox = document.getElementById("summaryBox");
+    const stepLabel = document.getElementById("stepLabel");
+    const dot1 = document.getElementById("dot1");
+    const dot2 = document.getElementById("dot2");
+    const backBtn = document.getElementById("backBtn");
+    const resourceLink = document.getElementById("resourceLink");
+
+    detailsForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const dob = document.getElementById("dob").value;
+      const address = document.getElementById("address").value.trim();
+
+      summaryBox.innerHTML = `
+        <p><strong>Full Name:</strong> ${fullName}</p>
+        <p><strong>Mobile:</strong> ${mobile}</p>
+        <p><strong>Date of Birth:</strong> ${dob}</p>
+        <p><strong>Address:</strong> ${address}</p>
+      `;
+
+      detailsForm.style.display = "none";
+      nextScreen.style.display = "block";
+      stepLabel.textContent = "Step 2 of 2: Next Step";
+      dot1.classList.remove("active");
+      dot2.classList.add("active");
+    });
+
+    resourceLink.addEventListener("click", function (e) {
+      if (resourceLink.getAttribute("href") === "#download-resource") {
+        e.preventDefault();
+        alert("Add your verified business link in resourceLink href.");
+      }
+    });
+
+    backBtn.addEventListener("click", function () {
+      nextScreen.style.display = "none";
+      detailsForm.style.display = "block";
+      stepLabel.textContent = "Step 1 of 2: Applicant Details";
+      dot2.classList.remove("active");
+      dot1.classList.add("active");
+    });
+  </script>
+</body>
+</html>
