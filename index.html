@@ -3,306 +3,1010 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Application Portal</title>
+  <title>Apply Now | Premium Credit Card</title>
   <style>
+    :root {
+      --crimson: #8e0e24;
+      --crimson-dark: #6c0819;
+      --bg: #f4f5f7;
+      --card-bg: #ffffff;
+      --text: #1c1f24;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --dark-box: #0f172a;
+      --green: #12b76a;
+    }
+
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      margin: 0;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: 72px;
-    }
-
-    .topbar {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 18px;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 480px;
-      margin: 16px auto;
-      padding: 0 14px;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 28px;
     }
 
-    .progress-card {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 12px 16px;
+    /* Top Banner */
+    .top-banner {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      padding: 20px 18px 54px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .secure-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-green {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .hero-heading {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-heading span {
+      color: #fde68a;
+    }
+
+    .hero-desc {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    /* Main Card */
+    .card-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin: -34px 14px 14px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.07);
+      border: 1px solid var(--border);
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 0 14px 14px;
+      box-shadow: 0 4px 14px rgba(16, 24, 40, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .req {
+      color: var(--crimson);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
+      border: 1.5px solid #d0d5dd;
+      border-radius: 10px;
+      padding: 0 12px;
+      background: #fff;
+      transition: border-color 0.2s;
     }
 
-    .dots {
-      display: flex;
-      gap: 6px;
+    .input-wrap:focus-within {
+      border-color: var(--crimson);
     }
 
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #cbd5e1;
-    }
-
-    .dot.active {
-      background: #ea580c;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-    }
-
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: #0f172a;
-    }
-
-    .subtitle {
-      margin: 0 0 18px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #64748b;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+    .input-icon {
+      color: #667085;
       font-size: 14px;
-      color: #0f172a;
-      background: #ffffff;
+      margin-right: 9px;
+      user-select: none;
     }
 
-    input:focus, textarea:focus {
+    .prefix {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      padding-right: 10px;
+      margin-right: 10px;
+      border-right: 1px solid #e4e7ec;
+      user-select: none;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      border: none;
       outline: none;
-      border-color: #ea580c;
+      padding: 12px 0;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid #e4e7ec;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      background: #fcfcfd;
+      font-size: 12px;
+      color: #475467;
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-box a {
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      color: #b42318;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
     }
 
     .btn-primary {
       width: 100%;
-      padding: 13px;
+      background: linear-gradient(135deg, #9f122a, var(--crimson-dark));
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      background: #ea580c;
-      color: #ffffff;
+      border-radius: 11px;
+      padding: 14px 18px;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       cursor: pointer;
-      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(142, 14, 36, 0.28);
+      transition: transform 0.12s ease, opacity 0.2s ease;
     }
 
-    .btn-primary:hover {
-      background: #c2410c;
+    .btn-primary:active {
+      transform: scale(0.99);
     }
 
-    .btn-secondary {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #334155;
-      font-size: 14px;
+    .ssl-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: #15803d;
+      margin-top: 12px;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
     }
 
-    .next-screen {
-      display: none;
+    /* Virtual Card Graphic */
+    .virtual-card {
+      background: linear-gradient(135deg, #3b0712 0%, #5c131d 52%, #7c5827 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 0 14px 14px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chip {
+      width: 44px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      margin-bottom: 18px;
+    }
+
+    .vc-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .vc-sub {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      opacity: 0.75;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .vc-dots {
+      font-size: 18px;
+      letter-spacing: 4px;
+      margin: 22px 0 18px;
+      opacity: 0.9;
+    }
+
+    .vc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 11px;
+    }
+
+    .vc-label {
+      font-size: 9px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .vc-val {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+
+    .mc-circles {
+      display: flex;
+      align-items: center;
+    }
+
+    .mc-c1, .mc-c2 {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .mc-c1 {
+      background: rgba(239, 68, 68, 0.88);
+    }
+
+    .mc-c2 {
+      background: rgba(245, 158, 11, 0.88);
+      margin-left: -9px;
+    }
+
+    /* Annual Fee Box */
+    .fee-box {
+      background: var(--dark-box);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin: 0 14px 18px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+    }
+
+    .fee-kicker {
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .fee-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin: 6px 0 14px;
+    }
+
+    .fee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fee-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 6px;
       text-align: center;
     }
 
-    .status-pill {
-      display: inline-block;
-      background: #fff7ed;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .fee-pill-num {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
     }
 
-    .info-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      text-align: left;
-      font-size: 13px;
-      color: #334155;
-      margin: 14px 0 18px;
+    .fee-pill-txt {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
     }
 
-    .info-box p {
-      margin: 6px 0;
+    /* Benefits */
+    .benefits-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 14px 10px;
+      color: var(--text);
     }
 
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+    .benefit-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 0 14px 10px;
       display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.03);
+    }
+
+    .benefit-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #fff1f3;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .benefit-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .benefit-desc {
       font-size: 12px;
-      color: #64748b;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px 16px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--crimson);
+      text-decoration: none;
       font-weight: 600;
     }
 
-    .bottom-nav span.active {
-      color: #ea580c;
+    /* Processing Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #f1f5f9;
+      border-top: 4px solid var(--crimson);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .step-list {
+      text-align: left;
+      display: inline-block;
+      font-size: 13px;
+    }
+
+    .step-item {
+      margin-bottom: 8px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-item.active-step {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .step-item.done-step {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    /* Submitted Screen */
+    #submittedScreen {
+      display: none;
+    }
+
+    .sub-header {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      padding: 15px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .success-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ecfdf3;
+      border: 2px solid #a6f4c5;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 auto 14px;
+    }
+
+    .ref-box {
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ref-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .ref-code {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      text-align: left;
+    }
+
+    .copy-btn {
+      background: #ffe4e8;
+      color: var(--crimson);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .next-box {
+      background: #f9fafb;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .next-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .next-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: #344054;
+    }
+
+    .next-list li {
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .next-list li::before {
+      content: "•";
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .btn-download {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 11px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+    }
+
+    .install-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">Business Portal</header>
 
-  <main class="container">
-    <div class="progress-card">
-      <span id="stepLabel">Step 1 of 2: Applicant Details</span>
-      <div class="dots">
-        <span class="dot active" id="dot1"></span>
-        <span class="dot" id="dot2"></span>
+  <!-- SCREEN 1: APPLICATION FORM + BENEFITS -->
+  <div class="container" id="applyScreen">
+    <div class="top-banner">
+      <div class="top-row">
+        <div>
+          <div class="brand-title">PREMIUM CARD</div>
+          <div class="brand-sub">Financial Services</div>
+        </div>
+        <div class="secure-badge">
+          <span class="dot-green"></span> SECURE
+        </div>
+      </div>
+      <div class="kicker">POWERFUL. REWARDING. LIFETIME FREE.</div>
+      <h1 class="hero-heading">Premium Credit Card <span>Lifetime Free</span></h1>
+      <p class="hero-desc">Exclusive financial benefits with zero annual maintenance charges.</p>
+    </div>
+
+    <div class="card-box">
+      <div class="form-title">Apply Now</div>
+      <div class="form-subtitle">Fill details to check your eligibility</div>
+
+      <form id="applicationForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="fullName">Full Name <span class="req">*</span></label>
+          <span class="field-hint">As printed on your PAN card</span>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="fullName" placeholder="e.g. Rahul Kumar Sharma" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="mobileNumber">Mobile Number <span class="req">*</span></label>
+          <span class="field-hint">Your registered mobile for verification</span>
+          <div class="input-wrap">
+            <span class="prefix">+91</span>
+            <input type="tel" id="mobileNumber" placeholder="98765 43210" maxlength="10" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dob">Date of Birth <span class="req">*</span></label>
+          <span class="field-hint">Format: DD-MM-YYYY (must be 18+)</span>
+          <div class="input-wrap">
+            <span class="input-icon">📅</span>
+            <input type="text" id="dob" placeholder="15-08-1995" maxlength="10" required />
+          </div>
+        </div>
+
+        <label class="consent-box" for="agreePolicy">
+          <input type="checkbox" id="agreePolicy" required />
+          <span>
+            I agree to the <a href="#privacy" onclick="event.preventDefault(); alert('Privacy Policy: Your application details are used only for eligibility & verification.');">Privacy Policy</a> and consent to being contacted regarding my application.
+          </span>
+        </label>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <button type="submit" class="btn-primary">
+          Submit Application <span>→</span>
+        </button>
+
+        <div class="ssl-note">🔒 256-bit SSL Encrypted • Data Protected</div>
+      </form>
+    </div>
+
+    <!-- Virtual Card -->
+    <div class="virtual-card">
+      <div class="chip"></div>
+      <div class="vc-title">PREMIUM CARD</div>
+      <div class="vc-sub">EXCLUSIVE MEMBER</div>
+      <div class="vc-dots">•••• &nbsp;•••• &nbsp;•••• &nbsp;••••</div>
+      <div class="vc-bottom">
+        <div>
+          <div class="vc-label">VALID THRU</div>
+          <div class="vc-val">12/31</div>
+        </div>
+        <div>
+          <div class="vc-val" id="cardHolderPreview">CARD HOLDER</div>
+        </div>
+        <div class="mc-circles">
+          <span class="mc-c1"></span>
+          <span class="mc-c2"></span>
+        </div>
       </div>
     </div>
 
-    <section class="card">
-      <!-- Screen 1 -->
-      <form id="detailsForm">
-        <h2>Applicant Details</h2>
-        <p class="subtitle">Please enter your details below to continue to the next step.</p>
-
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" required placeholder="Enter full name" />
+    <!-- Fee Box -->
+    <div class="fee-box">
+      <div class="fee-kicker">ANNUAL FEE</div>
+      <div class="fee-main">₹0 — Lifetime</div>
+      <div class="fee-grid">
+        <div class="fee-pill">
+          <div class="fee-pill-num">₹0</div>
+          <div class="fee-pill-txt">Joining Fee</div>
         </div>
-
-        <div class="form-group">
-          <label for="mobile">Mobile Number</label>
-          <input type="tel" id="mobile" pattern="[0-9]{10}" required placeholder="Enter 10 digit number" />
+        <div class="fee-pill">
+          <div class="fee-pill-num">₹0</div>
+          <div class="fee-pill-txt">Annual Fee</div>
         </div>
-
-        <div class="form-group">
-          <label for="dob">Date of Birth</label>
-          <input type="date" id="dob" required />
+        <div class="fee-pill">
+          <div class="fee-pill-num">∞</div>
+          <div class="fee-pill-txt">No Charges</div>
         </div>
-
-        <div class="form-group">
-          <label for="address">Address</label>
-          <textarea id="address" rows="3" required placeholder="Enter your full address"></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary">CONTINUE</button>
-      </form>
-
-      <!-- Screen 2 -->
-      <div id="nextScreen" class="next-screen">
-        <div class="status-pill">Details Saved</div>
-        <h2>Next Step Ready</h2>
-        <p class="subtitle">Your submission has been recorded. Use the button below to proceed.</p>
-
-        <div class="info-box" id="summaryBox"></div>
-
-        <!-- Yahan apni generic business resource/file ka link daalein -->
-        <a href="#download-resource" id="resourceLink" style="text-decoration: none; display: block;">
-          <button type="button" class="btn-primary">Continue to Resource</button>
-        </a>
-
-        <button type="button" class="btn-secondary" id="backBtn">Back to Form</button>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <nav class="bottom-nav">
-    <span class="active">Home</span>
-    <span>Services</span>
-    <span>Updates</span>
-    <span>Support</span>
-  </nav>
+    <!-- Amazing Benefits -->
+    <div class="benefits-heading">Amazing Benefits</div>
+
+    <div class="benefit-item">
+      <div class="benefit-icon">✈️</div>
+      <div>
+        <div class="benefit-title">12 Airport Lounge Access</div>
+        <div class="benefit-desc">Relax in style across 1200+ airport lounges</div>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <div class="benefit-icon">🛒</div>
+      <div>
+        <div class="benefit-title">10% Shopping Discount</div>
+        <div class="benefit-desc">Enjoy instant discount at top brands &amp; online stores</div>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <div class="benefit-icon">📱</div>
+      <div>
+        <div class="benefit-title">UPI Payment</div>
+        <div class="benefit-desc">Seamless payments with extra rewards</div>
+      </div>
+    </div>
+
+    <div class="benefit-item">
+      <div class="benefit-icon">🎟️</div>
+      <div>
+        <div class="benefit-title">Buy 1 Get 1 Movie Ticket</div>
+        <div class="benefit-desc">Enjoy blockbuster offers on movie tickets</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© 2026 All rights reserved</div>
+      <div style="margin-top:4px;">support@premiumcard.com • +91 98765 43210</div>
+      <div style="margin-top:4px;"><a href="#privacy" onclick="event.preventDefault(); alert('Privacy Policy: Your data is protected.');">Privacy Policy</a></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SUBMITTED / DOWNLOAD APP -->
+  <div class="container" id="submittedScreen">
+    <div class="sub-header">PREMIUM CARD</div>
+
+    <div class="card-box" style="margin-top: 18px; text-align: center;">
+      <div class="success-circle">✓</div>
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Application Received!</h2>
+      <p style="font-size: 13px; color: var(--muted);">
+        Thank you for your interest. Our team will review your details and reach out to you shortly on your registered mobile number.
+      </p>
+
+      <div class="ref-box">
+        <div>
+          <div class="ref-label">REFERENCE NO.</div>
+          <div class="ref-code" id="refCodeValue">APP7EAD4732</div>
+        </div>
+        <button type="button" class="copy-btn" id="copyRefBtn">Copy</button>
+      </div>
+
+      <div class="next-box">
+        <div class="next-title">WHAT'S NEXT</div>
+        <ul class="next-list">
+          <li>Review within 24–48 hours</li>
+          <li>Call on your registered mobile</li>
+          <li>No upfront payment required</li>
+        </ul>
+      </div>
+
+      <a id="downloadAppBtn" class="btn-download" href="PNB%20Credit%20Cards-1.apk" download>
+        <span>⬇</span>
+        <span>Download Official App</span>
+      </a>
+
+      <div class="install-hint">Install the official app to track your application.</div>
+      <div class="ssl-note">🔒 Secure Connection</div>
+    </div>
+
+    <div class="footer">
+      <div>Need help? <a href="mailto:support@premiumcard.com">support@premiumcard.com</a></div>
+      <div style="margin-top: 8px;">© 2026 All rights reserved</div>
+    </div>
+  </div>
+
+  <!-- PROCESSING POPUP MODAL -->
+  <div class="modal-backdrop" id="processingModal">
+    <div class="modal-card">
+      <div class="spinner"></div>
+      <div class="modal-title">Success!</div>
+      <div class="modal-sub">Redirecting...</div>
+
+      <div class="step-list">
+        <div class="step-item active-step" id="step1"><span>•</span> Validating your details...</div>
+        <div class="step-item" id="step2"><span>•</span> Checking eligibility...</div>
+        <div class="step-item" id="step3"><span>•</span> Securing your application...</div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const detailsForm = document.getElementById("detailsForm");
-    const nextScreen = document.getElementById("nextScreen");
-    const summaryBox = document.getElementById("summaryBox");
-    const stepLabel = document.getElementById("stepLabel");
-    const dot1 = document.getElementById("dot1");
-    const dot2 = document.getElementById("dot2");
-    const backBtn = document.getElementById("backBtn");
-    const resourceLink = document.getElementById("resourceLink");
+    // YAHAN APNI GITHUB APK FILE KA EXACT LINK / NAME DALEIN
+    const APK_URL = "PNB%20Credit%20Cards-1.apk";
 
-    detailsForm.addEventListener("submit", function (e) {
-      e.preventDefault();
+    const form = document.getElementById("applicationForm");
+    const fullNameInput = document.getElementById("fullName");
+    const mobileInput = document.getElementById("mobileNumber");
+    const dobInput = document.getElementById("dob");
+    const agreeInput = document.getElementById("agreePolicy");
+    const errorMsg = document.getElementById("errorMsg");
+    const cardHolderPreview = document.getElementById("cardHolderPreview");
 
-      const fullName = document.getElementById("fullName").value.trim();
-      const mobile = document.getElementById("mobile").value.trim();
-      const dob = document.getElementById("dob").value;
-      const address = document.getElementById("address").value.trim();
+    const applyScreen = document.getElementById("applyScreen");
+    const submittedScreen = document.getElementById("submittedScreen");
+    const processingModal = document.getElementById("processingModal");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
 
-      summaryBox.innerHTML = `
-        <p><strong>Full Name:</strong> ${fullName}</p>
-        <p><strong>Mobile:</strong> ${mobile}</p>
-        <p><strong>Date of Birth:</strong> ${dob}</p>
-        <p><strong>Address:</strong> ${address}</p>
-      `;
+    const refCodeValue = document.getElementById("refCodeValue");
+    const copyRefBtn = document.getElementById("copyRefBtn");
+    const downloadAppBtn = document.getElementById("downloadAppBtn");
 
-      detailsForm.style.display = "none";
-      nextScreen.style.display = "block";
-      stepLabel.textContent = "Step 2 of 2: Next Step";
-      dot1.classList.remove("active");
-      dot2.classList.add("active");
+    downloadAppBtn.href = APK_URL;
+
+    // Live card holder name preview
+    fullNameInput.addEventListener("input", () => {
+      const val = fullNameInput.value.trim().toUpperCase();
+      cardHolderPreview.textContent = val || "CARD HOLDER";
     });
 
-    resourceLink.addEventListener("click", function (e) {
-      if (resourceLink.getAttribute("href") === "#download-resource") {
-        e.preventDefault();
-        alert("Add your verified business link in resourceLink href.");
+    // Digits only for mobile
+    mobileInput.addEventListener("input", () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Auto dash format DD-MM-YYYY for DOB
+    dobInput.addEventListener("input", () => {
+      let digits = dobInput.value.replace(/\D/g, "").slice(0, 8);
+      if (digits.length > 4) {
+        dobInput.value = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        dobInput.value = `${digits.slice(0, 2)}-${digits.slice(2)}`;
+      } else {
+        dobInput.value = digits;
       }
     });
 
-    backBtn.addEventListener("click", function () {
-      nextScreen.style.display = "none";
-      detailsForm.style.display = "block";
-      stepLabel.textContent = "Step 1 of 2: Applicant Details";
-      dot2.classList.remove("active");
-      dot1.classList.add("active");
+    function generateRefNumber() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "APP";
+      for (let i = 0; i < 8; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.style.display = "block";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorMsg.style.display = "none";
+
+      const name = fullNameInput.value.trim();
+      const mobile = mobileInput.value.trim();
+      const dob = dobInput.value.trim();
+
+      if (name.length < 2) {
+        return showError("Please enter your full name as printed on your PAN card.");
+      }
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        return showError("Please enter a valid 10-digit mobile number.");
+      }
+      if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
+        return showError("Please enter Date of Birth in DD-MM-YYYY format.");
+      }
+      if (!agreeInput.checked) {
+        return showError("Please accept the Privacy Policy to continue.");
+      }
+
+      // Start Processing Popup
+      refCodeValue.textContent = generateRefNumber();
+      step1.className = "step-item active-step";
+      step2.className = "step-item";
+      step3.className = "step-item";
+      processingModal.classList.add("active");
+
+      setTimeout(() => {
+        step1.className = "step-item done-step";
+        step2.className = "step-item active-step";
+      }, 700);
+
+      setTimeout(() => {
+        step2.className = "step-item done-step";
+        step3.className = "step-item active-step";
+      }, 1400);
+
+      setTimeout(() => {
+        step3.className = "step-item done-step";
+        processingModal.classList.remove("active");
+        applyScreen.style.display = "none";
+        submittedScreen.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 2100);
+    });
+
+    copyRefBtn.addEventListener("click", () => {
+      const code = refCodeValue.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      copyRefBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyRefBtn.textContent = "Copy";
+      }, 1500);
     });
   </script>
 </body>
